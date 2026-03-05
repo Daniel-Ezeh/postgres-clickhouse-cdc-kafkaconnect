@@ -12,7 +12,7 @@ class UserDetails(CHBase):
     gender = Column(types.String,nullable=True)
 
     __table_args__ = (
-        engines.MergeTree(
+        engines.ReplacingMergeTree(
             order_by=("user_id")
         ),
     )
