@@ -15,7 +15,7 @@ load_dotenv(ENV_PATH)
 # Databases
 POSTGRES_DB_URL = os.environ.get("POSTGRES_DB_URL")
 CH_DB_URL = os.environ.get("CH_DB_URL")
-KAFKA_CONNECT_URL = os.getenv("KAFKA_CONNECT_URL", "http://broker:8083")
+KAFKA_CONNECT_URL = os.getenv("KAFKA_CONNECT_URL", "http://kafka-connect:8083")
 
 CLICKHOUSE_DB = os.getenv("CLICKHOUSE_DB", "default")
 CLICKHOUSE_TABLE = os.getenv("CLICKHOUSE_TABLE", "meter_metadata")

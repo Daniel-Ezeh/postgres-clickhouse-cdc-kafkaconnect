@@ -10,7 +10,7 @@ curl -X DELETE http://debezium:8083/connectors/postgres-source
         "config": {
             "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
             "database.dbname": "codespace",
-            "database.history.kafka.bootstrap.servers": "kafka:9092",
+            "database.history.kafka.bootstrap.servers": "redpanda:9092",
             "database.history.kafka.topic": "schema-changes.cdc",
             "database.hostname": "postgres",
             "database.password": "postgres",
@@ -30,14 +30,13 @@ curl -X DELETE http://debezium:8083/connectors/postgres-source
             "database.history.skip.unparseable.ddl": "true",
             "value.converter": "io.confluent.connect.avro.AvroConverter",
             "key.converter": "io.confluent.connect.avro.AvroConverter",
-            "value.converter.schema.registry.url": "http://schema-registry:8081",
-            "key.converter.schema.registry.url": "http://schema-registry:8081",
+            "value.converter.schema.registry.url": "http://redpanda:8081",
+            "key.converter.schema.registry.url": "http://redpanda:8081",
             "transforms": "unwrap",
             "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
             "snapshot.mode": "initial"
         }
     }'
-
 
 
 

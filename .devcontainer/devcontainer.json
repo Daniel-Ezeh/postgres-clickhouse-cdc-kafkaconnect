@@ -21,7 +21,7 @@
       }
    },
    "forwardPorts": [
-      8080, 5432, 8083, 8081, 19092, 8123
+      5432, 8083, 8123, 9088, 18081, 18082, 19092, 19644
    ],
    "postCreateCommand": "poetry install --no-root"
 }
