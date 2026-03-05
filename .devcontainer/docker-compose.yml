@@ -217,7 +217,7 @@ services:
             - name: production
               url: http://debezium:8083
     ports:
-      - "9080:8080"
+      - "9088:8080"
     networks:
       - db-net
 
