@@ -41,7 +41,7 @@ for TABLE in "${TABLE_ARRAY[@]}"; do
     "connector.class": "com.clickhouse.kafka.connect.ClickHouseSinkConnector",
     "tasks.max": "1",
     "topics": "$TOPIC",
-    "exactlyOnce": "false",
+    "exactlyOnce": "true",
     "ssl": "false",
     "hostname": "$CLICKHOUSE_HOST",
     "port": "$CLICKHOUSE_PORT",
@@ -58,7 +58,7 @@ for TABLE in "${TABLE_ARRAY[@]}"; do
     "value.converter.schemas.enable": "true",
     "clickhouse.insert.batch.size": "1000",
     "topic2TableMap": "$TOPIC=$TABLE",
-    "clickhouseSettings": "async_insert=1,wait_for_async_insert=1"
+    "clickhouseSettings": "async_insert=0,wait_for_async_insert=0"
   }
 }
 EOF

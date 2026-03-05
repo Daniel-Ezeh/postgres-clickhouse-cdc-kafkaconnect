@@ -193,8 +193,7 @@ services:
     volumes:
       - clickhouse-data:/var/lib/clickhouse/
       - ./volumes:/var/lib/clickhouse/user_files
-    # volumes:
-      # - ./configs/clickhouse-server/config.d/config.xml:/etc/clickhouse-server/config.d/config.xml
+      - ./configs/clickhouse-server/config.d/config.xml:/etc/clickhouse-server/config.d/config.xml
       # - ./clickhouse-server/users.d/users.xml:/etc/clickhouse-server/users.d/users.xml
     ports:
       - '8123:8123'
