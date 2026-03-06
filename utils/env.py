@@ -1,20 +1,28 @@
 import os
+from pathlib import Path
+
 from dotenv import load_dotenv
 
-try:
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-except NameError:
-    BASE_DIR = os.getcwd()
+BASE_DIR = Path(__file__).resolve().parent
+PROJECT_ROOT = BASE_DIR.parent
 
-# Going up one directory
-PARENT_DIR = os.path.dirname(BASE_DIR)
-ENV_PATH = os.path.join(PARENT_DIR, ".env.example")
-# Load the env file
-load_dotenv(ENV_PATH)
+# Load env values from common project locations.
+# Priority order:
+# 1) Existing OS environment
+# 2) .env in project root
+# 3) .devcontainer/.env
+ENV_CANDIDATES = [
+    PROJECT_ROOT / ".env",
+    PROJECT_ROOT / ".devcontainer" / ".env",
+]
+
+for env_file in ENV_CANDIDATES:
+    if env_file.exists():
+        load_dotenv(env_file, override=False)
 
 # Databases
-POSTGRES_DB_URL = os.environ.get("POSTGRES_DB_URL")
-CH_DB_URL = os.environ.get("CH_DB_URL")
+POSTGRES_DB_URL = os.getenv("POSTGRES_DB_URL")
+CH_DB_URL = os.getenv("CH_DB_URL")
 KAFKA_CONNECT_URL = os.getenv("KAFKA_CONNECT_URL", "http://kafka-connect:8083")
 
 CLICKHOUSE_DB = os.getenv("CLICKHOUSE_DB", "default")

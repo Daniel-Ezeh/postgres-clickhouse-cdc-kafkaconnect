@@ -140,12 +140,12 @@ services:
     ports:
       - '5432:5432'
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: codespace
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
     command: ['postgres', '-c', 'wal_level=logical']
     healthcheck:
-      test: ['CMD', 'psql', '-U', 'postgres', '-c', 'SELECT 1']
+      test: ['CMD', 'psql', '-U', '${POSTGRES_USER}', '-c', 'SELECT 1']
       interval: 10s
       timeout: 5s
       retries: 5
@@ -187,17 +187,19 @@ services:
     container_name: clickhouse
     hostname: clickhouse
     environment:
-      CLICKHOUSE_DB: codespace
-      CLICKHOUSE_USER: clickhouse
-      CLICKHOUSE_PASSWORD: clickhouse
+      CLICKHOUSE_DB: ${CLICKHOUSE_DB}
+      CLICKHOUSE_USER: ${CLICKHOUSE_USER}
+      CLICKHOUSE_PASSWORD: ${CLICKHOUSE_PASSWORD}
     volumes:
       - clickhouse-data:/var/lib/clickhouse/
-      - ./volumes:/var/lib/clickhouse/user_files
+      # - ./volumes:/var/lib/clickhouse/user_files
       - ./configs/clickhouse-server/config.d/config.xml:/etc/clickhouse-server/config.d/config.xml
       # - ./clickhouse-server/users.d/users.xml:/etc/clickhouse-server/users.d/users.xml
     ports:
       - '8123:8123'
       - '9004:9004'
+    env_file:
+      - .env
     depends_on:
       - clickhouse-keeper
     networks:

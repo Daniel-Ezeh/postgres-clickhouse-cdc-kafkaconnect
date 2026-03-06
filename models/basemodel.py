@@ -1,3 +1,5 @@
+from sqlalchemy import text
+
 from models.config import (db_engine, dbSession, db, ch_engine, CHBase)
 
 class BaseModel(db.Model):
@@ -50,10 +52,13 @@ def init_db():
     from models.clickhouse_tables import UserDetails
 
     # Creating all tables
-    db.Model.metadata.drop_all(bind=db_engine)
-    db.Model.metadata.create_all(bind=db_engine,checkfirst=True)
+    # db.Model.metadata.drop_all(bind=db_engine)
+    db.Model.metadata.create_all(bind=db_engine, checkfirst=True)
+    with db_engine.begin() as conn:
+        conn.execute(text("ALTER TABLE IF EXISTS public.user_details REPLICA IDENTITY FULL"))
+        conn.execute(text("ALTER TABLE IF EXISTS public.user_account REPLICA IDENTITY FULL"))
     print("All Postgres tables recreated")
 
     CHBase.metadata.drop_all(ch_engine)
-    CHBase.metadata.create_all(ch_engine)
-    print("All ClickHouse tables recreated")
+    CHBase.metadata.create_all(ch_engine, checkfirst=True)
+    print("All ClickHouse tables initialized")

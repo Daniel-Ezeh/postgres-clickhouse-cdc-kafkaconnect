@@ -3,7 +3,7 @@ set -e
 
 SCRIPT_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 REPO_ROOT="$(dirname "$SCRIPT_DIR")"
-ENV_FILE="$REPO_ROOT/../.env.example"
+ENV_FILE="$REPO_ROOT/.env"
 
 
 
@@ -11,6 +11,8 @@ ENV_FILE="$REPO_ROOT/../.env.example"
 set -o allexport
 source "$ENV_FILE"
 set +o allexport
+
+# "$SCRIPT_DIR/ch_migrate.sh"
 
 IFS=',' read -ra TABLE_ARRAY <<< "$TABLE_LIST"
 
