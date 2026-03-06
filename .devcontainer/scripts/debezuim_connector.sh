@@ -31,40 +31,44 @@ fi
 
 curl -X DELETE http://debezium:8083/connectors/postgres-source
 
+JSON_PAYLOAD=$(cat <<EOF
+{
+  "name": "postgres-source",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "database.dbname": "${POSTGRES_DB}",
+    "database.history.kafka.bootstrap.servers": "redpanda:9092",
+    "database.history.kafka.topic": "schema-changes.cdc",
+    "database.hostname": "${POSTGRES_HOST}",
+    "database.password": "${POSTGRES_PASSWORD}",
+    "database.port": "${POSTGRES_PORT}",
+    "database.server.name": "postgres",
+    "database.user": "${POSTGRES_USER}",
+    "name": "postgres-source",
+    "plugin.name": "pgoutput",
+    "table.include.list": "public.user_details, public.user_account",
+    "tasks.max": "1",
+    "topic.creation.default.cleanup.policy": "delete",
+    "topic.creation.default.partitions": "1",
+    "topic.creation.default.replication.factor": "1",
+    "topic.creation.default.retention.ms": "604800000",
+    "topic.creation.enable": "true",
+    "topic.prefix": "cdc",
+    "database.history.skip.unparseable.ddl": "true",
+    "value.converter": "io.confluent.connect.avro.AvroConverter",
+    "key.converter": "io.confluent.connect.avro.AvroConverter",
+    "value.converter.schema.registry.url": "http://redpanda:8081",
+    "key.converter.schema.registry.url": "http://redpanda:8081",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.delete.handling.mode": "rewrite",
+    "transforms.unwrap.drop.tombstones": "true",
+    "snapshot.mode": "initial"
+  }
+}
+EOF
+)
+
 curl --location --request POST 'http://debezium:8083/connectors' \
   --header 'Content-Type: application/json' \
-  --data-raw "{
-    \"name\": \"postgres-source\",
-    \"config\": {
-      \"connector.class\": \"io.debezium.connector.postgresql.PostgresConnector\",
-      \"database.dbname\": \"${POSTGRES_DB}\",
-      \"database.history.kafka.bootstrap.servers\": \"redpanda:9092\",
-      \"database.history.kafka.topic\": \"schema-changes.cdc\",
-      \"database.hostname\": \"${POSTGRES_HOST}\",
-      \"database.password\": \"${POSTGRES_PASSWORD}\",
-      \"database.port\": \"${POSTGRES_PORT}\",
-      \"database.server.name\": \"postgres\",
-      \"database.user\": \"${POSTGRES_USER}\",
-      \"name\": \"postgres-source\",
-      \"plugin.name\": \"pgoutput\",
-      \"table.include.list\": \"public.user_details, public.user_account\",
-      \"tasks.max\": \"1\",
-      \"topic.creation.default.cleanup.policy\": \"delete\",
-      \"topic.creation.default.partitions\": \"1\",
-      \"topic.creation.default.replication.factor\": \"1\",
-      \"topic.creation.default.retention.ms\": \"604800000\",
-      \"topic.creation.enable\": \"true\",
-      \"topic.prefix\": \"cdc\",
-      \"database.history.skip.unparseable.ddl\": \"true\",
-      \"value.converter\": \"io.confluent.connect.avro.AvroConverter\",
-      \"key.converter\": \"io.confluent.connect.avro.AvroConverter\",
-      \"value.converter.schema.registry.url\": \"http://redpanda:8081\",
-      \"key.converter.schema.registry.url\": \"http://redpanda:8081\",
-      \"transforms\": \"unwrap\",
-      \"transforms.unwrap.type\": \"io.debezium.transforms.ExtractNewRecordState\",
-      \"transforms.unwrap.delete.handling.mode\": \"rewrite\",
-      \"transforms.unwrap.drop.tombstones\": \"true\",
-      \"snapshot.mode\": \"initial\"
-    }
-  }"
-
+  --data-raw "$JSON_PAYLOAD"
