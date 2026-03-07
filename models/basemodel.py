@@ -44,20 +44,26 @@ class BaseModel(db.Model):
 # ---------------------------------------------
 # Function to create all tables automatically
 # ---------------------------------------------
-def init_db():
+def init_pg_db():
     """
     Initialize the database and create all tables if they don't exist.
     """
     from models.postgres_tables import UserDetails
-    from models.clickhouse_tables import UserDetails
 
     # Creating all tables
-    # db.Model.metadata.drop_all(bind=db_engine)
     db.Model.metadata.create_all(bind=db_engine, checkfirst=True)
     with db_engine.begin() as conn:
         conn.execute(text("ALTER TABLE IF EXISTS public.user_details REPLICA IDENTITY FULL"))
         conn.execute(text("ALTER TABLE IF EXISTS public.user_account REPLICA IDENTITY FULL"))
     print("All Postgres tables recreated")
+
+
+
+def init_ch_db():
+    """
+    Initialize the ClickHouse database and create all tables if they don't exist.
+    """
+    from models.clickhouse_tables import UserDetails
 
     CHBase.metadata.drop_all(ch_engine)
     CHBase.metadata.create_all(ch_engine, checkfirst=True)
