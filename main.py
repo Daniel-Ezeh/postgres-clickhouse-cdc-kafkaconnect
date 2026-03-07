@@ -1,7 +1,8 @@
-from models.basemodel import init_db
+from models.basemodel import init_ch_db, init_pg_db
 from models.postgres_tables import UserDetails
 from models.config import dbSession
-init_db()
+init_pg_db()
+init_ch_db
 
 record = UserDetails(
     user_id='user_3',
