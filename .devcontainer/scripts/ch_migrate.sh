@@ -62,9 +62,6 @@ for TABLE in "${TABLE_ARRAY[@]}"; do
   echo "Applying migrations for table: ${TABLE}"
   if table_exists "$TABLE"; then
     run_ch_query "ALTER TABLE \`${CLICKHOUSE_DB}\`.\`${TABLE}\` ADD COLUMN IF NOT EXISTS \`__deleted\` Nullable(String)"
-    # run_ch_query "ALTER TABLE \`${CLICKHOUSE_DB}\`.\`${TABLE}\` MODIFY COLUMN IF EXISTS \`first_name\` Nullable(String)"
-    # run_ch_query "ALTER TABLE \`${CLICKHOUSE_DB}\`.\`${TABLE}\` MODIFY COLUMN IF EXISTS \`last_name\` Nullable(String)"
-    # run_ch_query "ALTER TABLE \`${CLICKHOUSE_DB}\`.\`${TABLE}\` MODIFY COLUMN IF EXISTS \`gender\` Nullable(String)"
   else
     echo "Skipping ${TABLE}: table does not exist in ClickHouse"
   fi

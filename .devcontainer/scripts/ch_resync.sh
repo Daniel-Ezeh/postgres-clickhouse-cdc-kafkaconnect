@@ -149,6 +149,7 @@ if command -v poetry >/dev/null 2>&1; then
 else
   python -c "from models.basemodel import init_ch_db; init_ch_db()"
 fi
+bash "$SCRIPT_DIR/ch_migrate.sh"
 
 echo "5/5 Recreating source + sink connectors..."
 bash "$SCRIPT_DIR/debezuim_connector.sh"
